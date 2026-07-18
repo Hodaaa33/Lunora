@@ -1,0 +1,171 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-navbar);
+  background-color: rgba(245, 239, 235, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.navbar--scrolled {
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow-sm);
+  border-bottom-color: var(--color-border);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: var(--space-sm);
+}
+
+.navbar__logo {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--color-navy);
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  font-weight: 500;
+  font-size: var(--fs-sm);
+}
+
+.navbar__links a {
+  white-space: nowrap;
+  position: relative;
+  color: var(--color-navy);
+  padding-block: 0.3rem;
+}
+
+.navbar__links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--color-teal);
+  transition: right var(--transition-base);
+}
+
+.navbar__links a:hover::after {
+  right: 0;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.navbar__icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--color-navy);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.navbar__icon-btn:hover {
+  background-color: var(--color-sky);
+  color: var(--color-navy);
+}
+
+.navbar__cart-count {
+  position: absolute;
+  top: 0.1rem;
+  right: 0.1rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: none;
+  border: none;
+  color: var(--color-navy);
+  cursor: pointer;
+}
+
+/* Hamburger lines morph into an X, driven by .is-open (toggled in main.js). */
+.navbar__toggle-line {
+  transform-origin: center;
+  transition: transform var(--transition-base), opacity var(--transition-fast);
+}
+
+.navbar__toggle.is-open .navbar__toggle-line--top {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.navbar__toggle.is-open .navbar__toggle-line--mid {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.navbar__toggle.is-open .navbar__toggle-line--bottom {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Stays display:flex always (never none) so max-height/opacity can animate. */
+.navbar__mobile-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-block: 0;
+  border-top: 1px solid transparent;
+  transition: max-height var(--transition-base), opacity var(--transition-fast),
+    padding-block var(--transition-base), border-color var(--transition-base);
+}
+
+.navbar__mobile-panel.is-open {
+  max-height: 32rem;
+  opacity: 1;
+  padding-block: var(--space-sm) var(--space-lg);
+  border-top-color: var(--color-border);
+}
+
+.navbar__mobile-panel a {
+  color: var(--color-navy);
+  font-weight: 500;
+}
+
+/* Raised from 880px — 8 nav items (Shop + 6 categories + About) need more room. */
+@media (max-width: 1160px) {
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__toggle {
+    display: flex;
+  }
+}

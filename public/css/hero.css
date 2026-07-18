@@ -1,0 +1,104 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: var(--space-xl);
+  padding-block: var(--space-2xl) var(--space-xl);
+}
+
+.hero__content {
+  max-width: 560px;
+}
+
+.hero__title {
+  font-size: var(--fs-hero);
+  margin-bottom: var(--space-sm);
+}
+
+.hero__title-line {
+  display: block;
+}
+
+/* JS-inserted span (initHeroTypewriter in main.js) that follows the typing line. */
+.hero__title-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  margin-left: 3px;
+  background-color: currentColor;
+  vertical-align: -0.05em;
+  animation: hero-cursor-blink 0.9s step-end infinite;
+}
+
+@keyframes hero-cursor-blink {
+  50% { opacity: 0; }
+}
+
+.hero__subtitle {
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+  max-width: 460px;
+  margin-bottom: var(--space-lg);
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.hero__visual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--color-sky) 0%, var(--color-teal) 55%, var(--color-navy) 100%);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Real photo sits on the gradient (visible as a fallback if the image is
+   ever missing), filling the same box. */
+.hero__visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Bottom scrim keeps the caption text readable over the photo. */
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(to top, rgba(20, 30, 40, 0.65), transparent 50%);
+}
+
+.hero__visual-caption {
+  position: absolute;
+  z-index: 2;
+  left: var(--space-md);
+  bottom: var(--space-md);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  max-width: 220px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: var(--space-xl) var(--space-lg);
+  }
+
+  .hero__visual {
+    order: -1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero__content {
+    max-width: none;
+  }
+}

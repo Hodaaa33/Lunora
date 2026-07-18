@@ -1,0 +1,36 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">Lunora</p>
+        <p class="footer__tagline">Elegant Shopping. Timeless Style. Considered pieces in leather, cashmere, and gold vermeil, made to be worn for years.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <% navCategories.forEach(function (cat) { %>
+            <li><a href="/shop?category=<%= cat.slug %>"><%= cat.name %></a></li>
+          <% }) %>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/#about">About Lunora</a></li>
+          <li><a href="/shop">Shop All</a></li>
+          <li><a href="<%= currentUser ? '/dashboard' : '/login' %>"><%= currentUser ? 'My Account' : 'Sign In' %></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay Connected</h4>
+        <p style="color: var(--color-sky); font-size: var(--fs-sm);">Sign up on the homepage for early access and considered notes on design.</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; <%= new Date().getFullYear() %> Lunora. All rights reserved.</p>
+      <button id="back-to-top" class="btn-icon" aria-label="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </button>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+<main id="main-content" class="container section">
+  <p class="eyebrow">My Account</p>
+  <h1>Orders</h1>
+
+  <div class="account-layout">
+    <%- include('../partials/account-nav') %>
+
+    <div>
+      <% if (orders.length === 0) { %>
+        <div class="card content-card">
+          <p>You haven't placed any orders yet.</p>
+          <a class="btn btn-primary btn-sm" href="/shop">Start Shopping</a>
+        </div>
+      <% } else { %>
+        <% orders.forEach(function (order) { %>
+          <a href="/dashboard/orders/<%= order.id %>" class="card content-card" style="display:block; margin-bottom: var(--space-md); color: var(--color-navy);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-xs); flex-wrap:wrap; gap: var(--space-xs);">
+              <h3 style="margin:0;">Order #<%= order.id %></h3>
+              <span class="order-status order-status--<%= order.status %>"><%= order.status %></span>
+            </div>
+            <p style="color: var(--color-text-muted); margin:0;">
+              Placed <%= new Date(order.created_at).toLocaleDateString() %> &middot; $<%= Number(order.total).toFixed(2) %>
+            </p>
+          </a>
+        <% }) %>
+      <% } %>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

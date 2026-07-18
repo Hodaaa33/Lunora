@@ -1,0 +1,47 @@
+<a href="#main-content" class="skip-link">Skip to content</a>
+<header class="navbar" id="site-navbar">
+  <div class="container navbar__inner">
+    <a href="/" class="navbar__logo">Lunora</a>
+
+    <nav class="navbar__links" aria-label="Primary">
+      <a href="/shop">Shop</a>
+      <% navCategories.forEach(function (cat) { %>
+        <a href="/shop?category=<%= cat.slug %>"><%= cat.name %></a>
+      <% }) %>
+      <a href="/#about">About</a>
+    </nav>
+
+    <div class="navbar__actions">
+      <a class="navbar__icon-btn" href="/shop" aria-label="Search products">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </a>
+      <a class="navbar__icon-btn" href="<%= currentUser ? '/dashboard' : '/login' %>" aria-label="<%= currentUser ? 'My account' : 'Sign in' %>">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a class="navbar__icon-btn" href="/cart" aria-label="Shopping cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <% if (typeof cartCount !== 'undefined' && cartCount > 0) { %>
+          <span class="navbar__cart-count"><%= cartCount %></span>
+        <% } %>
+      </a>
+    </div>
+
+    <button class="navbar__toggle" id="navbar-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navbar-mobile-panel">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line class="navbar__toggle-line navbar__toggle-line--top" x1="3" y1="6" x2="21" y2="6"/>
+        <line class="navbar__toggle-line navbar__toggle-line--mid" x1="3" y1="12" x2="21" y2="12"/>
+        <line class="navbar__toggle-line navbar__toggle-line--bottom" x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="container navbar__mobile-panel" id="navbar-mobile-panel">
+    <a href="/shop">Shop</a>
+    <% navCategories.forEach(function (cat) { %>
+      <a href="/shop?category=<%= cat.slug %>"><%= cat.name %></a>
+    <% }) %>
+    <a href="/#about">About</a>
+    <a href="<%= currentUser ? '/dashboard' : '/login' %>"><%= currentUser ? 'My Account' : 'Sign In' %></a>
+    <a href="/cart">Cart</a>
+  </div>
+</header>

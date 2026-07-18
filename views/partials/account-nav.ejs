@@ -1,0 +1,8 @@
+<nav class="account-nav" aria-label="Account">
+  <a href="/dashboard" class="<%= activeTab === 'orders' ? 'is-active' : '' %>">Orders</a>
+  <a href="/dashboard/addresses" class="<%= activeTab === 'addresses' ? 'is-active' : '' %>">Addresses</a>
+  <a href="/dashboard/profile" class="<%= activeTab === 'profile' ? 'is-active' : '' %>">Profile</a>
+  <form method="POST" action="/logout">
+    <button type="submit" class="account-nav__logout">Sign Out</button>
+  </form>
+</nav>

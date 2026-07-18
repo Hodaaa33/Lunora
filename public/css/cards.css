@@ -1,0 +1,258 @@
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+/* Lives here, not shop.css — used on the homepage and related-products too. */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* ---- Order status badges: used in the account dashboard ---- */
+
+.order-status {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.order-status--pending { background-color: var(--color-sky); color: var(--color-navy); }
+.order-status--processing { background-color: #fdf1d6; color: #8a6116; }
+.order-status--shipped { background-color: #dcebf5; color: #2b6a8f; }
+.order-status--delivered { background-color: var(--color-success-bg); color: var(--color-success); }
+.order-status--cancelled { background-color: var(--color-error-bg); color: var(--color-error); }
+
+/* ---- Product card: used on the home page and the shop grid ---- */
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card__image-wrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--color-sky) 0%, var(--color-beige) 100%);
+}
+
+.product-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow), opacity var(--transition-fast);
+}
+
+.product-card:hover .product-card__image {
+  transform: scale(1.06);
+}
+
+/* Sits underneath .product-card__image (same position:absolute box) — only
+   visible once the photo's onerror handler fades the <img> itself out. */
+.product-card__image-wrap .fallback-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(47, 65, 86, 0.3);
+}
+
+.product-card__image-wrap .fallback-icon svg {
+  width: 40%;
+  height: 40%;
+  max-width: 84px;
+  max-height: 84px;
+}
+
+.product-card__badge {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.product-card__wishlist {
+  position: absolute;
+  z-index: 2;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  color: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
+}
+
+.product-card:hover .product-card__wishlist,
+.product-card__wishlist:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card__wishlist[aria-pressed='true'] {
+  color: var(--color-error);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card__quick-add {
+  position: absolute;
+  z-index: 2;
+  left: var(--space-sm);
+  right: var(--space-sm);
+  bottom: var(--space-sm);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.product-card:hover .product-card__quick-add,
+.product-card:focus-within .product-card__quick-add {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card__body {
+  padding: var(--space-sm) var(--space-sm) var(--space-md);
+}
+
+.product-card__category {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.product-card__name {
+  font-family: var(--font-heading);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  margin: 0.25rem 0 0.4rem;
+}
+
+.product-card__name a {
+  color: var(--color-navy);
+}
+
+/* Makes the whole card clickable via one invisible overlay link. */
+.product-card__name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.product-card__price {
+  position: relative;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+}
+
+.product-card__price--sale {
+  color: var(--color-error);
+}
+
+.product-card__price-original {
+  font-family: var(--font-heading);
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  margin-left: var(--space-2xs);
+}
+
+/* ---- Generic content cards: testimonials, category tiles ---- */
+
+.content-card {
+  padding: var(--space-lg);
+}
+
+.content-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.category-tile {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(155deg, var(--color-teal) 0%, var(--color-navy) 100%);
+}
+
+.category-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.category-tile:hover img {
+  transform: scale(1.05);
+}
+
+/* Dark scrim so the white label text stays readable over the photo. */
+.category-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 30, 40, 0.75), transparent 55%);
+  pointer-events: none;
+}
+
+.category-tile__label {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--space-md) var(--space-md) var(--space-md);
+  color: var(--color-white);
+}
+
+.category-tile__label h3 {
+  color: var(--color-white);
+  margin-bottom: 0.15rem;
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.testimonial-card__quote {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+}
+
+.testimonial-card__author {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+<main id="main-content" class="container section">
+  <p class="eyebrow">Admin</p>
+  <h1>Users</h1>
+
+  <div class="account-layout">
+    <%- include('../partials/admin-nav') %>
+
+    <div style="overflow-x:auto;">
+      <table class="admin-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+        <tbody>
+          <% users.forEach(function (u) { %>
+            <tr>
+              <td><%= u.full_name %></td>
+              <td><%= u.email %></td>
+              <td style="text-transform:capitalize;"><%= u.role %></td>
+              <td><%= new Date(u.created_at).toLocaleDateString() %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

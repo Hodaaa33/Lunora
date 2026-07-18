@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+<%- include('partials/navbar') %>
+  <main id="main-content" class="container section" style="text-align: center; padding-block: var(--space-3xl);">
+    <p class="eyebrow">Something Went Wrong</p>
+    <h1><%= pageTitle %></h1>
+    <p style="color: var(--color-text-muted); max-width: 420px; margin-inline: auto;"><%= message %></p>
+    <div style="display:flex; gap: var(--space-sm); justify-content:center; margin-top: var(--space-md); flex-wrap: wrap;">
+      <a class="btn btn-primary" href="/">Return Home</a>
+      <a class="btn btn-secondary" href="/shop">Shop All</a>
+    </div>
+  </main>
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
+</body>
+</html>

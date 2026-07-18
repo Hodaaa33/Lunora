@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+<main id="main-content" class="container section">
+  <p class="eyebrow">My Account</p>
+  <h1>Addresses</h1>
+
+  <div class="account-layout">
+    <%- include('../partials/account-nav') %>
+
+    <div>
+      <% if (errors && errors.length) { %>
+        <div class="alert alert-error"><ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul></div>
+      <% } %>
+
+      <% if (addresses.length > 0) { %>
+        <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-md); margin-bottom: var(--space-xl);">
+          <% addresses.forEach(function (addr) { %>
+            <div class="card content-card">
+              <% if (addr.is_default) { %><span class="order-status order-status--delivered" style="margin-bottom: var(--space-xs); display:inline-block;">Default</span><% } %>
+              <h4 style="margin-bottom:0.25rem;"><%= addr.label %></h4>
+              <p style="color: var(--color-text-muted); font-size: var(--fs-sm);">
+                <%= addr.full_name %><br>
+                <%= addr.address_line1 %><% if (addr.address_line2) { %>, <%= addr.address_line2 %><% } %><br>
+                <%= addr.city %>, <%= addr.state %> <%= addr.postal_code %><br>
+                <%= addr.country %>
+              </p>
+              <div style="display:flex; gap: var(--space-sm); margin-top: var(--space-sm); flex-wrap:wrap;">
+                <% if (!addr.is_default) { %>
+                  <form method="POST" action="/dashboard/addresses/<%= addr.id %>/default">
+                    <button type="submit" class="btn btn-ghost btn-sm" style="padding-left:0;">Set Default</button>
+                  </form>
+                <% } %>
+                <form method="POST" action="/dashboard/addresses/<%= addr.id %>/delete" data-confirm="Delete this address?">
+                  <button type="submit" class="btn btn-ghost btn-sm" style="color: var(--color-error); padding-left:0;">Delete</button>
+                </form>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <div class="card content-card" style="max-width:560px;">
+        <h3>Add a New Address</h3>
+        <form method="POST" action="/dashboard/addresses">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="label">Label</label>
+              <input type="text" id="label" name="label" placeholder="Home, Work…" value="Home">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" required>
+          </div>
+          <div class="form-group">
+            <label for="addressLine1">Address Line 1</label>
+            <input type="text" id="addressLine1" name="addressLine1" required>
+          </div>
+          <div class="form-group">
+            <label for="addressLine2">Address Line 2 (optional)</label>
+            <input type="text" id="addressLine2" name="addressLine2">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" required>
+            </div>
+            <div class="form-group">
+              <label for="state">State</label>
+              <input type="text" id="state" name="state" required>
+            </div>
+            <div class="form-group">
+              <label for="postalCode">Postal Code</label>
+              <input type="text" id="postalCode" name="postalCode" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="country">Country</label>
+            <input type="text" id="country" name="country" required>
+          </div>
+          <div class="checkbox-field" style="margin-bottom: var(--space-md);">
+            <input type="checkbox" id="isDefault" name="isDefault" value="true">
+            <label for="isDefault">Set as default address</label>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Address</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

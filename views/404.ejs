@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+<%- include('partials/navbar') %>
+  <main id="main-content" class="container section" style="text-align: center; padding-block: var(--space-3xl);">
+    <p style="font-family: var(--font-heading); font-weight: 700; font-size: clamp(5rem, 18vw, 10rem); line-height: 1; color: var(--color-sky); margin-bottom: var(--space-sm);">404</p>
+    <p class="eyebrow">Page Not Found</p>
+    <h1>This page has wandered off</h1>
+    <p style="color: var(--color-text-muted); max-width: 420px; margin-inline: auto;">The page you're looking for doesn't exist, or may have moved. Let's get you back to the collection.</p>
+    <div style="display:flex; gap: var(--space-sm); justify-content:center; margin-top: var(--space-md); flex-wrap: wrap;">
+      <a class="btn btn-primary" href="/">Return Home</a>
+      <a class="btn btn-secondary" href="/shop">Shop All</a>
+    </div>
+  </main>
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
+</body>
+</html>

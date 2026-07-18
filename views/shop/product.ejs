@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+<link rel="stylesheet" href="/css/product.css">
+</head>
+<body>
+<%- include('../partials/navbar') %>
+<main id="main-content" class="container section">
+
+  <p class="eyebrow"><%= product.category_name || 'Lunora' %></p>
+
+  <div class="product-detail">
+    <!-- Gallery -->
+    <div class="product-gallery">
+      <div class="product-gallery__main product-card__image-wrap">
+        <%- include('../partials/category-icon', { categorySlug: product.category_slug }) %>
+        <img id="gallery-main-image" class="product-card__image" src="<%= product.image_url %>" alt="<%= product.name %>" onerror="this.style.opacity='0'">
+      </div>
+      <div class="product-gallery__thumbs">
+        <button type="button" class="product-gallery__thumb is-active" data-src="<%= product.image_url %>" aria-label="Show main image">
+          <img src="<%= product.image_url %>" alt="" onerror="this.style.opacity='0'">
+        </button>
+        <% product.gallery_images.forEach(function (img, i) { %>
+          <button type="button" class="product-gallery__thumb" data-src="<%= img %>" aria-label="Show image <%= i + 2 %>">
+            <img src="<%= img %>" alt="" onerror="this.style.opacity='0'">
+          </button>
+        <% }) %>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div>
+      <h1><%= product.name %></h1>
+      <p class="product-card__price<%= product.compare_at_price ? ' product-card__price--sale' : '' %>" style="font-size: var(--fs-xl); margin-bottom: var(--space-md);">
+        $<%= Number(product.price).toFixed(2) %>
+        <% if (product.compare_at_price) { %>
+          <span class="product-card__price-original">$<%= Number(product.compare_at_price).toFixed(2) %></span>
+        <% } %>
+      </p>
+      <p><%= product.description %></p>
+      <p style="color: var(--color-text-muted); font-size: var(--fs-sm); margin-bottom: var(--space-lg);">
+        <% if (product.stock_quantity > 0) { %>In stock (<%= product.stock_quantity %> available)<% } else { %>Out of stock<% } %>
+      </p>
+
+      <% if (product.stock_quantity > 0) { %>
+        <div class="qty-selector" role="group" aria-label="Quantity">
+          <button type="button" id="qty-decrease" class="btn-icon" aria-label="Decrease quantity">&minus;</button>
+          <input type="number" id="qty-input" value="1" min="1" max="<%= product.stock_quantity %>" aria-label="Quantity">
+          <button type="button" id="qty-increase" class="btn-icon" aria-label="Increase quantity">+</button>
+        </div>
+      <% } %>
+
+      <div style="display:flex; gap: var(--space-sm); align-items:center; margin-bottom: var(--space-xs);">
+        <button
+          type="button"
+          id="add-to-cart-btn"
+          class="btn btn-primary btn-lg"
+          data-product-id="<%= product.id %>"
+          <%= product.stock_quantity === 0 ? 'disabled' : '' %>
+        ><%= product.stock_quantity === 0 ? 'Out of Stock' : 'Add to Cart' %></button>
+
+        <button
+          type="button"
+          class="btn-icon product-card__wishlist"
+          style="position: static; opacity: 1; transform: none;"
+          data-product-id="<%= product.id %>"
+          aria-pressed="<%= isWishlisted ? 'true' : 'false' %>"
+          aria-label="Add <%= product.name %> to wishlist"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3 3.5 0 6 3.5 4 7.5C19 16.65 12 21 12 21z"/></svg>
+        </button>
+      </div>
+      <p id="add-to-cart-message" class="form-help" role="status" style="min-height: 1.2em;"></p>
+
+      <a class="btn btn-ghost" href="/shop" style="margin-top: var(--space-md); padding-left:0;">&larr; Back to Shop</a>
+    </div>
+  </div>
+
+  <!-- Related products -->
+  <% if (related.length > 0) { %>
+    <section class="section">
+      <div class="section-header">
+        <p class="eyebrow">You May Also Like</p>
+        <h2>Related Products</h2>
+      </div>
+      <div class="product-grid">
+        <% related.forEach(function (p) { %>
+          <%- include('../partials/product-card', { product: p }) %>
+        <% }) %>
+      </div>
+    </section>
+  <% } %>
+
+  <!-- Reviews -->
+  <section id="reviews" class="section" style="max-width: 720px;">
+    <div class="section-header">
+      <p class="eyebrow">Reviews</p>
+      <h2>What Customers Say</h2>
+    </div>
+
+    <div class="reviews-summary">
+      <span class="star-rating">
+        <%= '★'.repeat(Math.round(reviewSummary.average_rating)) %><%= '☆'.repeat(5 - Math.round(reviewSummary.average_rating)) %>
+      </span>
+      <span style="color: var(--color-text-muted); font-size: var(--fs-sm);">
+        <%= reviewSummary.average_rating %> out of 5 (<%= reviewSummary.review_count %> review<%= Number(reviewSummary.review_count) === 1 ? '' : 's' %>)
+      </span>
+    </div>
+
+    <% if (errors.length) { %>
+      <div class="alert alert-error"><ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul></div>
+    <% } %>
+
+    <% if (currentUser && !userReview) { %>
+      <form method="POST" action="/product/<%= product.slug %>/reviews" class="card content-card" style="margin-bottom: var(--space-lg);">
+        <div class="form-group">
+          <label for="rating">Your Rating</label>
+          <select id="rating" name="rating" required>
+            <option value="">Select a rating</option>
+            <option value="5">5 — Excellent</option>
+            <option value="4">4 — Good</option>
+            <option value="3">3 — Average</option>
+            <option value="2">2 — Poor</option>
+            <option value="1">1 — Very Poor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="review-title">Title (optional)</label>
+          <input type="text" id="review-title" name="title" maxlength="150">
+        </div>
+        <div class="form-group">
+          <label for="review-body">Your Review</label>
+          <textarea id="review-body" name="body" required minlength="10"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+      </form>
+    <% } else if (!currentUser) { %>
+      <p style="color: var(--color-text-muted);"><a href="/login">Sign in</a> to leave a review.</p>
+    <% } else if (userReview) { %>
+      <p style="color: var(--color-text-muted);">You've already reviewed this product — thank you!</p>
+    <% } %>
+
+    <% if (reviews.length === 0) { %>
+      <p style="color: var(--color-text-muted);">No reviews yet. Be the first to share your thoughts.</p>
+    <% } else { %>
+      <% reviews.forEach(function (review) { %>
+        <div class="review-item">
+          <div class="star-rating"><%= '★'.repeat(review.rating) %><%= '☆'.repeat(5 - review.rating) %></div>
+          <% if (review.title) { %><h4><%= review.title %></h4><% } %>
+          <p><%= review.body %></p>
+          <p style="color: var(--color-text-muted); font-size: var(--fs-xs);">
+            &mdash; <%= review.user_name %>, <%= new Date(review.created_at).toLocaleDateString() %>
+          </p>
+        </div>
+      <% }) %>
+    <% } %>
+  </section>
+
+</main>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+<script src="/js/product.js" defer></script>
+</body>
+</html>

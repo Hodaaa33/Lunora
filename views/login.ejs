@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+<%- include('partials/navbar') %>
+<main id="main-content" class="auth-layout">
+  <div class="auth-layout__visual">
+    <p class="auth-layout__quote">"No seasons. No sale cycles. Just considered design, released slowly."</p>
+  </div>
+
+  <div class="auth-layout__form-panel">
+    <div class="card auth-card">
+      <p class="eyebrow">Welcome Back</p>
+      <h1>Sign In</h1>
+
+      <% if (errors.length) { %>
+        <div class="alert alert-error" role="alert">
+          <ul>
+            <% errors.forEach(function (err) { %><li><%= err %></li><% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/login" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" value="<%= oldInput.email || '' %>" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+            <button type="button" class="password-toggle" data-target="password" aria-label="Show password" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In</button>
+      </form>
+
+      <p style="margin-top: 1.5rem;">New to Lunora? <a href="/register">Create an account</a></p>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
+</body>
+</html>

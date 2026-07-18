@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+<main id="main-content" class="container section">
+  <p class="eyebrow">Admin</p>
+  <h1><%= isEdit ? 'Edit Product' : 'Add Product' %></h1>
+
+  <div class="account-layout">
+    <%- include('../partials/admin-nav') %>
+
+    <div class="card content-card" style="max-width:640px;">
+      <% if (errors.length) { %><div class="alert alert-error"><ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul></div><% } %>
+
+      <form method="POST" action="<%= isEdit ? '/admin/products/' + product.id : '/admin/products' %>" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="name">Product Name</label>
+          <input type="text" id="name" name="name" value="<%= product ? product.name : '' %>" required>
+        </div>
+        <div class="form-group">
+          <label for="categoryId">Category</label>
+          <select id="categoryId" name="categoryId">
+            <option value="">No category</option>
+            <% categories.forEach(function (cat) { %>
+              <option value="<%= cat.id %>" <%= product && product.category_id === cat.id ? 'selected' : '' %>><%= cat.name %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" required><%= product ? product.description : '' %></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="price">Price ($)</label>
+            <input type="number" id="price" name="price" step="0.01" min="0" value="<%= product ? product.price : '' %>" required>
+          </div>
+          <div class="form-group">
+            <label for="compareAtPrice">Compare-at Price ($, optional)</label>
+            <input type="number" id="compareAtPrice" name="compareAtPrice" step="0.01" min="0" value="<%= product && product.compare_at_price ? product.compare_at_price : '' %>">
+          </div>
+          <div class="form-group">
+            <label for="stockQuantity">Stock Quantity</label>
+            <input type="number" id="stockQuantity" name="stockQuantity" min="0" value="<%= product ? product.stock_quantity : '' %>" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Product Image<% if (isEdit) { %> (leave empty to keep current)<% } %></label>
+          <input type="file" id="image" name="image" accept="image/png, image/jpeg, image/webp">
+          <% if (product && product.image_url) { %>
+            <img src="<%= product.image_url %>" alt="" class="admin-thumb" style="margin-top: var(--space-xs); width:64px; height:64px;" onerror="this.style.opacity='0'">
+          <% } %>
+        </div>
+
+        <div class="checkbox-field">
+          <input type="checkbox" id="isFeatured" name="isFeatured" value="true" <%= product && product.is_featured ? 'checked' : '' %>>
+          <label for="isFeatured">Featured on homepage</label>
+        </div>
+        <div class="checkbox-field" style="margin-bottom: var(--space-md);">
+          <input type="checkbox" id="isBestSeller" name="isBestSeller" value="true" <%= product && product.is_best_seller ? 'checked' : '' %>>
+          <label for="isBestSeller">Mark as best seller</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary"><%= isEdit ? 'Save Changes' : 'Add Product' %></button>
+        <a href="/admin/products" class="btn btn-ghost">Cancel</a>
+      </form>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

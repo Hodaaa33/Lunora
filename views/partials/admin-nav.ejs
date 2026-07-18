@@ -1,0 +1,11 @@
+<nav class="account-nav" aria-label="Admin">
+  <a href="/admin" class="<%= activeTab === 'overview' ? 'is-active' : '' %>">Overview</a>
+  <a href="/admin/products" class="<%= activeTab === 'products' ? 'is-active' : '' %>">Products</a>
+  <a href="/admin/categories" class="<%= activeTab === 'categories' ? 'is-active' : '' %>">Categories</a>
+  <a href="/admin/orders" class="<%= activeTab === 'orders' ? 'is-active' : '' %>">Orders</a>
+  <a href="/admin/users" class="<%= activeTab === 'users' ? 'is-active' : '' %>">Users</a>
+  <a href="/">View Site</a>
+  <form method="POST" action="/logout">
+    <button type="submit" class="account-nav__logout">Sign Out</button>
+  </form>
+</nav>

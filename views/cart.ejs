@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head') %>
+<link rel="stylesheet" href="/css/cart.css">
+</head>
+<body>
+<%- include('partials/navbar') %>
+<main id="main-content" class="container section">
+  <p class="eyebrow">Your Bag</p>
+  <h1>Shopping Cart</h1>
+
+  <% if (cart.length === 0) { %>
+    <div class="card content-card" style="text-align:center; max-width: 480px;">
+      <p>Your cart is empty.</p>
+      <a class="btn btn-primary" href="/shop">Continue Shopping</a>
+    </div>
+  <% } else { %>
+    <div class="cart-layout">
+      <div id="cart-items">
+        <% cart.forEach(function (item) { %>
+          <div class="cart-item" data-product-id="<%= item.productId %>">
+            <div class="cart-item__image product-card__image-wrap">
+              <img class="product-card__image" src="<%= item.image %>" alt="<%= item.name %>" onerror="this.style.opacity='0'">
+            </div>
+            <div class="cart-item__details">
+              <h3><a href="/product/<%= item.slug %>"><%= item.name %></a></h3>
+              <p class="cart-item__price">$<%= item.price.toFixed(2) %></p>
+              <div class="qty-selector">
+                <button type="button" class="btn-icon cart-qty-decrease" aria-label="Decrease quantity">&minus;</button>
+                <input type="number" class="cart-qty-input" value="<%= item.quantity %>" min="1" aria-label="Quantity for <%= item.name %>">
+                <button type="button" class="btn-icon cart-qty-increase" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="btn-ghost btn-sm cart-remove" style="padding-left:0;" aria-label="Remove <%= item.name %> from cart">Remove</button>
+            </div>
+            <div class="cart-item__line-total">$<%= (item.price * item.quantity).toFixed(2) %></div>
+          </div>
+        <% }) %>
+      </div>
+
+      <aside class="cart-summary card content-card">
+        <h3>Order Summary</h3>
+        <div class="cart-summary__row"><span>Subtotal</span><span id="cart-subtotal">$<%= subtotal.toFixed(2) %></span></div>
+        <div class="cart-summary__row"><span>Shipping</span><span id="cart-shipping"><%= shipping === 0 ? 'Free' : '$' + shipping.toFixed(2) %></span></div>
+        <% if (shipping > 0) { %>
+          <p class="form-help">Free shipping on orders over $<%= shippingThreshold %>.</p>
+        <% } %>
+        <div class="cart-summary__row cart-summary__row--total"><span>Total</span><span id="cart-total">$<%= total.toFixed(2) %></span></div>
+        <a href="/checkout" class="btn btn-primary btn-block btn-lg">Proceed to Checkout</a>
+        <a href="/shop" class="btn btn-ghost btn-block">Continue Shopping</a>
+      </aside>
+    </div>
+  <% } %>
+</main>
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
+<script src="/js/cart.js" defer></script>
+</body>
+</html>

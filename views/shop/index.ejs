@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+<link rel="stylesheet" href="/css/shop.css">
+<%
+function buildShopUrl(overrides) {
+  const params = new URLSearchParams();
+  const cat = 'category' in overrides ? overrides.category : categorySlug;
+  const q = 'q' in overrides ? overrides.q : search;
+  const s = 'sort' in overrides ? overrides.sort : sort;
+  const p = 'page' in overrides ? overrides.page : 1;
+  if (cat) params.set('category', cat);
+  if (q) params.set('q', q);
+  if (s && s !== 'newest') params.set('sort', s);
+  if (p && p > 1) params.set('page', p);
+  const qs = params.toString();
+  return '/shop' + (qs ? '?' + qs : '');
+}
+%>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+<main id="main-content" class="container section">
+
+  <p class="eyebrow">The Collection</p>
+  <h1><%= categorySlug && pageTitle !== 'Shop All' ? pageTitle : 'Shop All' %></h1>
+
+  <form method="GET" action="/shop" style="max-width: 420px; margin-bottom: var(--space-lg);" role="search">
+    <input type="hidden" name="category" value="<%= categorySlug %>">
+    <input type="hidden" name="sort" value="<%= sort %>">
+    <label for="shop-search" class="visually-hidden">Search products</label>
+    <div style="display:flex; gap: var(--space-xs);">
+      <input type="search" id="shop-search" name="q" placeholder="Search products…" value="<%= search %>">
+      <button type="submit" class="btn btn-secondary">Search</button>
+    </div>
+  </form>
+
+  <div class="shop-layout">
+
+    <!-- Category filters -->
+    <aside>
+      <h4 style="font-family: var(--font-body); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); margin-bottom: var(--space-sm);">Category</h4>
+      <ul style="display:flex; flex-direction:column; gap: var(--space-2xs);">
+        <li>
+          <a href="<%= buildShopUrl({ category: '' }) %>" style="font-weight: <%= categorySlug ? '400' : '700' %>; color: <%= categorySlug ? 'var(--color-navy)' : 'var(--color-teal)' %>;">
+            All (<%= total %> total)
+          </a>
+        </li>
+        <% categories.forEach(function (cat) { %>
+          <li>
+            <a href="<%= buildShopUrl({ category: cat.slug }) %>" style="font-weight: <%= categorySlug === cat.slug ? '700' : '400' %>; color: <%= categorySlug === cat.slug ? 'var(--color-teal)' : 'var(--color-navy)' %>;">
+              <%= cat.name %>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+
+      <% if (categorySlug || search) { %>
+        <a href="/shop" class="btn btn-ghost btn-sm" style="margin-top: var(--space-md); padding-left: 0;">Clear Filters</a>
+      <% } %>
+    </aside>
+
+    <div>
+      <!-- Sort + result count -->
+      <div style="display:flex; align-items:center; justify-content:space-between; gap: var(--space-md); margin-bottom: var(--space-md);">
+        <p style="color: var(--color-text-muted); font-size: var(--fs-sm); margin:0;">
+          <%= total %> result<%= total === 1 ? '' : 's' %><% if (search) { %> for "<%= search %>"<% } %>
+        </p>
+        <form method="GET" action="/shop" id="sort-form">
+          <input type="hidden" name="category" value="<%= categorySlug %>">
+          <input type="hidden" name="q" value="<%= search %>">
+          <label for="sort-select" class="visually-hidden">Sort by</label>
+          <select id="sort-select" name="sort" style="width:auto;">
+            <% sortOptions.forEach(function (opt) { %>
+              <option value="<%= opt.value %>" <%= sort === opt.value ? 'selected' : '' %>><%= opt.label %></option>
+            <% }) %>
+          </select>
+          <noscript><button type="submit" class="btn btn-secondary btn-sm">Apply</button></noscript>
+        </form>
+      </div>
+
+      <% if (products.length === 0) { %>
+        <div class="card content-card" style="text-align:center;">
+          <p>No products match your search.</p>
+          <a href="/shop" class="btn btn-secondary btn-sm">Clear Filters</a>
+        </div>
+      <% } else { %>
+        <div class="product-grid">
+          <% products.forEach(function (product) { %>
+            <%- include('../partials/product-card', { product: product }) %>
+          <% }) %>
+        </div>
+
+        <% if (totalPages > 1) { %>
+          <nav aria-label="Pagination" style="display:flex; gap: var(--space-2xs); justify-content:center; margin-top: var(--space-xl);">
+            <% for (let p = 1; p <= totalPages; p++) { %>
+              <a
+                href="<%= buildShopUrl({ page: p }) %>"
+                class="btn-icon"
+                aria-current="<%= p === currentPage ? 'page' : 'false' %>"
+                style="<%= p === currentPage ? 'background-color: var(--color-navy); color: var(--color-white); border-color: var(--color-navy);' : '' %>"
+              ><%= p %></a>
+            <% } %>
+          </nav>
+        <% } %>
+      <% } %>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+<script src="/js/search.js" defer></script>
+</body>
+</html>

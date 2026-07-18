@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+<main id="main-content" class="container section">
+  <p class="eyebrow">Admin</p>
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: var(--space-sm);">
+    <h1>Products</h1>
+    <a href="/admin/products/new" class="btn btn-primary btn-sm">Add Product</a>
+  </div>
+
+  <div class="account-layout">
+    <%- include('../partials/admin-nav') %>
+
+    <div style="overflow-x:auto;">
+      <table class="admin-table">
+        <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+        <tbody>
+          <% products.forEach(function (p) { %>
+            <tr>
+              <td><img class="admin-thumb" src="<%= p.image_url %>" alt="" onerror="this.style.opacity='0'"></td>
+              <td><%= p.name %></td>
+              <td><%= p.category_name || '—' %></td>
+              <td>$<%= Number(p.price).toFixed(2) %></td>
+              <td><%= p.stock_quantity %></td>
+              <td style="white-space:nowrap;">
+                <a href="/admin/products/<%= p.id %>/edit" class="btn btn-ghost btn-sm">Edit</a>
+                <form method="POST" action="/admin/products/<%= p.id %>/delete" data-confirm="Delete this product?" style="display:inline;">
+                  <button type="submit" class="btn btn-ghost btn-sm" style="color: var(--color-error);">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

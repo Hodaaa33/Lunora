@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+<main id="main-content" class="container section">
+  <p class="eyebrow">Admin</p>
+  <h1>Dashboard</h1>
+
+  <div class="account-layout">
+    <%- include('../partials/admin-nav') %>
+
+    <div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-md); margin-bottom: var(--space-xl);">
+        <div class="card content-card">
+          <p class="eyebrow">Products</p>
+          <p style="font-family: var(--font-heading); font-size: var(--fs-2xl); font-weight:700; margin:0;"><%= stats.productCount %></p>
+        </div>
+        <div class="card content-card">
+          <p class="eyebrow">Orders</p>
+          <p style="font-family: var(--font-heading); font-size: var(--fs-2xl); font-weight:700; margin:0;"><%= stats.orderCount %></p>
+        </div>
+        <div class="card content-card">
+          <p class="eyebrow">Customers</p>
+          <p style="font-family: var(--font-heading); font-size: var(--fs-2xl); font-weight:700; margin:0;"><%= stats.userCount %></p>
+        </div>
+        <div class="card content-card">
+          <p class="eyebrow">Revenue</p>
+          <p style="font-family: var(--font-heading); font-size: var(--fs-2xl); font-weight:700; margin:0;">$<%= stats.revenue.toFixed(2) %></p>
+        </div>
+      </div>
+
+      <h3>Recent Orders</h3>
+      <% if (recentOrders.length === 0) { %>
+        <p style="color: var(--color-text-muted);">No orders yet.</p>
+      <% } else { %>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th></tr></thead>
+            <tbody>
+              <% recentOrders.forEach(function (order) { %>
+                <tr>
+                  <td><a href="/admin/orders/<%= order.id %>">#<%= order.id %></a></td>
+                  <td><%= order.shipping_full_name %></td>
+                  <td><span class="order-status order-status--<%= order.status %>"><%= order.status %></span></td>
+                  <td>$<%= Number(order.total).toFixed(2) %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

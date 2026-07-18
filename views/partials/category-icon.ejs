@@ -1,0 +1,16 @@
+<%
+// One small hand-drawn line-art icon per category, shown behind a product
+// photo and revealed automatically (via the <img>'s onerror handler) when
+// that photo is missing — so a missing image reads as "considered" rather
+// than "broken." Matches the stroke-icon language already used in the navbar.
+const CATEGORY_ICONS = {
+  bags: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l1 12H4L5 9z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg>',
+  jewelry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M9 9l3-5 3 5"/></svg>',
+  'ready-to-wear': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L4 8l2 3 2-1.5V20h8V9.5L18 11l2-3-4-4h-2a2 2 0 0 1-4 0H8z"/></svg>',
+  footwear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c0-2 1.5-3 3-3.5L13 9c1.5-.6 3-1 4.5-.3.8.4 1 1.3 1.7 1.8.8.6 2.3.6 2.8 1.5.4.8-.2 1.7-1 2L18 15v2H3z"/></svg>',
+  accessories: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12l-7-5v10l7-5z"/><path d="M12 12l7-5v10l-7-5z"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="8" height="12" rx="1"/><line x1="12" y1="9" x2="12" y2="6"/><path d="M12 3c1 1.2 1 2.2 0 3-1-.8-1-1.8 0-3z" fill="currentColor" stroke="none"/></svg>',
+};
+const icon = CATEGORY_ICONS[categorySlug] || CATEGORY_ICONS.bags;
+%>
+<div class="fallback-icon" aria-hidden="true"><%- icon %></div>

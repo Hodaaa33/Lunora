@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head') %>
+<link rel="stylesheet" href="/css/cart.css">
+</head>
+<body>
+<%- include('partials/navbar') %>
+<main id="main-content" class="container section" style="max-width: 640px; text-align:center;">
+  <p class="eyebrow">Order Confirmed</p>
+  <h1>Thank you, <%= order.shipping_full_name %>.</h1>
+  <p style="color: var(--color-text-muted);">Order #<%= order.id %> has been placed.</p>
+
+  <div class="card content-card" style="text-align:left; margin: var(--space-lg) 0;">
+    <h3>Order Summary</h3>
+    <% items.forEach(function (item) { %>
+      <div class="cart-summary__row"><span><%= item.product_name %> &times; <%= item.quantity %></span><span>$<%= (item.unit_price * item.quantity).toFixed(2) %></span></div>
+    <% }) %>
+    <div class="cart-summary__row" style="border-top:1px solid var(--color-border); padding-top: var(--space-sm); margin-top: var(--space-sm);"><span>Subtotal</span><span>$<%= Number(order.subtotal).toFixed(2) %></span></div>
+    <div class="cart-summary__row"><span>Shipping</span><span><%= Number(order.shipping_cost) === 0 ? 'Free' : '$' + Number(order.shipping_cost).toFixed(2) %></span></div>
+    <div class="cart-summary__row cart-summary__row--total"><span>Total</span><span>$<%= Number(order.total).toFixed(2) %></span></div>
+  </div>
+
+  <div class="card content-card" style="text-align:left; margin-bottom: var(--space-lg);">
+    <h4>Shipping To</h4>
+    <p>
+      <%= order.shipping_full_name %><br>
+      <%= order.shipping_address_line1 %><% if (order.shipping_address_line2) { %>, <%= order.shipping_address_line2 %><% } %><br>
+      <%= order.shipping_city %>, <%= order.shipping_state %> <%= order.shipping_postal_code %><br>
+      <%= order.shipping_country %>
+    </p>
+  </div>
+
+  <div style="display:flex; gap: var(--space-sm); justify-content:center;">
+    <a class="btn btn-primary" href="/shop">Continue Shopping</a>
+    <a class="btn btn-secondary" href="/dashboard">View My Orders</a>
+  </div>
+</main>
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
+</body>
+</html>

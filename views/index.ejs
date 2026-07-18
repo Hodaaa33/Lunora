@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head') %>
+<link rel="stylesheet" href="/css/hero.css">
+</head>
+<body>
+<%- include('partials/navbar') %>
+
+<main id="main-content">
+
+  <!-- Hero -->
+  <section class="container hero">
+    <div class="hero__content">
+      <p class="eyebrow">New Season collection</p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__title-line">Pure Elegance,</span>
+        <span class="hero__title-line">Designed for you.</span>
+      </h1>
+      <p class="hero__subtitle">Discover refined fashion crafted for every occasion. From everyday essentials to statement pieces, Lunora blends modern sophistication with timeless style—so you can feel confident wherever you go.</p>
+      <div class="hero__actions">
+        <a href="/shop" class="btn btn-primary btn-lg">Shop Collection</a>
+        <a href="#about" class="btn btn-secondary btn-lg">Our Story</a>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <img src="/images/hero/hero-main.jpg" alt="" onerror="this.style.opacity='0'">
+      <p class="hero__visual-caption">Lunora - More Than Fashion. It's Confidence.</p>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="container section reveal">
+    <div class="section-header">
+      <p class="eyebrow">Curated</p>
+      <h2>Featured This Season</h2>
+    </div>
+    <div class="product-grid">
+      <% featured.forEach(function (product) { %>
+        <%- include('partials/product-card', { product: product }) %>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- Best Sellers (asymmetric horizontal shelf, not a repeat of the grid above) -->
+  <section class="section reveal" style="background-color: var(--color-white);">
+    <div class="container">
+      <div class="section-header" style="display:flex; align-items:flex-end; justify-content:space-between; gap: var(--space-md); max-width: none;">
+        <div>
+          <p class="eyebrow">Customer Favorites</p>
+          <h2>Best Sellers</h2>
+        </div>
+        <a href="/shop" class="btn btn-ghost">View All &rarr;</a>
+      </div>
+      <div style="display:flex; gap: var(--space-lg); overflow-x: auto; padding-bottom: var(--space-sm); scroll-snap-type: x mandatory;">
+        <% bestSellers.forEach(function (product) { %>
+          <div style="min-width: 260px; max-width: 260px; scroll-snap-align: start;">
+            <%- include('partials/product-card', { product: product }) %>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="container section reveal">
+    <div class="section-header section-header--center">
+      <p class="eyebrow">Shop By Category</p>
+      <h2>Find Your Edit</h2>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-lg);">
+      <% categories.forEach(function (cat) { %>
+        <a href="/shop?category=<%= cat.slug %>" class="category-tile">
+          <img src="/images/categories/<%= cat.slug %>.jpg" alt="" onerror="this.style.opacity='0'">
+          <div class="category-tile__label">
+            <h3><%= cat.name %></h3>
+            <span style="font-size: var(--fs-sm); color: var(--color-sky);">Shop Now &rarr;</span>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- About Lunora (asymmetric two-column) -->
+  <section id="about" class="section reveal" style="background-color: var(--color-navy); color: var(--color-sky);">
+    <div class="container about-layout">
+      <div class="hero__visual" style="aspect-ratio: 3/4; background: linear-gradient(155deg, var(--color-teal), var(--color-sky));">
+        <img src="/images/hero/about-craftsmanship.jpg" alt="A Lunora artisan hand-finishing a leather piece" onerror="this.style.opacity='0'">
+      </div>
+      <div>
+        <p class="eyebrow" style="color: var(--color-sky);">About Lunora</p>
+        <h2 style="color: var(--color-white);">Fewer things, chosen well.</h2>
+        <p style="color: var(--color-sky); max-width: 560px;">
+          Lunora began with a simple frustration: too much of what fills a wardrobe is forgotten within a season.
+          We work with a small number of ateliers across Italy and Portugal — using full-grain leather, responsibly
+          sourced cashmere, and recycled gold vermeil — to make pieces built to outlast trends. Every product in our
+          collection is designed first for how it wears in, not how it photographs.
+        </p>
+        <p style="color: var(--color-white); font-family: var(--font-heading); font-size: var(--fs-lg); margin-top: var(--space-md);">
+          No seasons. No sale cycles. Just considered design, released slowly.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="container section">
+    <div class="section-header section-header--center">
+      <p class="eyebrow">In Their Words</p>
+      <h2>What Customers Say</h2>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-lg);">
+      <div class="card content-card testimonial-card reveal">
+        <p class="testimonial-card__quote">"The Cassian Tote has been on my shoulder almost daily for six months and still looks new. Worth every penny."</p>
+        <p class="testimonial-card__author">— Elena R., verified buyer</p>
+      </div>
+      <div class="card content-card testimonial-card reveal reveal--delay-1">
+        <p class="testimonial-card__quote">"I don't buy jewelry often, but the Pearl Drop Necklace is the first piece I've worn every single day."</p>
+        <p class="testimonial-card__author">— Priya K., verified buyer</p>
+      </div>
+      <div class="card content-card testimonial-card reveal reveal--delay-2">
+        <p class="testimonial-card__quote">"Ordered the wool coat expecting to return it — kept it, wore it all winter, already eyeing the trousers."</p>
+        <p class="testimonial-card__author">— Marcus T., verified buyer</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section reveal" style="background-color: var(--color-teal);">
+    <div class="container" style="text-align:center; max-width: 560px;">
+      <p class="eyebrow" style="color: var(--color-white);">Stay Connected</p>
+      <h2 style="color: var(--color-white);">Join the Lunora List</h2>
+      <p style="color: var(--color-sky);">Early access to new releases and considered notes on design, twice a month. No spam.</p>
+      <form id="newsletter-form" style="display:flex; gap: var(--space-xs); margin-top: var(--space-md);">
+        <label for="newsletter-email" class="visually-hidden">Email address</label>
+        <input type="email" id="newsletter-email" name="email" placeholder="you@example.com" required style="flex:1;">
+        <button type="submit" class="btn btn-primary" style="background-color: var(--color-navy);">Subscribe</button>
+      </form>
+      <p id="newsletter-message" class="form-help" style="color: var(--color-sky); min-height: 1.2em;"></p>
+    </div>
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/newsletter-popup') %>
+<%- include('partials/scripts') %>
+</body>
+</html>

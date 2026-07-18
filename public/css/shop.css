@@ -1,0 +1,19 @@
+/* .product-grid lives in cards.css — shared with the homepage and related-products grid. */
+
+.shop-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* Same min-width:auto grid gotcha explained on .account-layout in base.css. */
+.shop-layout > * {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+}

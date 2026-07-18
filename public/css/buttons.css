@@ -1,0 +1,153 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.02em;
+  padding: 0.95rem 2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+/* box-shadow instead of outline — always follows the pill radius, unlike outline. */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(86, 124, 141, 0.4);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background-color: var(--color-btn-bg);
+  color: var(--color-btn-text);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-btn-bg-hover);
+  box-shadow: var(--shadow-md);
+  color: var(--color-btn-text);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-navy);
+  padding-inline: var(--space-xs);
+}
+
+.btn-ghost:hover {
+  color: var(--color-teal);
+  transform: none;
+}
+
+.btn-sm {
+  padding: 0.6rem 1.25rem;
+  font-size: var(--fs-xs);
+}
+
+.btn-lg {
+  padding: 1.1rem 2.75rem;
+  font-size: var(--fs-md);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Circular icon button — wishlist heart, back-to-top, cart, quantity +/- */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-icon:hover {
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.btn-icon[aria-pressed='true'] {
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+/* Same focus ring for icon-style buttons not built from .btn. */
+.btn-icon:focus-visible,
+.navbar__icon-btn:focus-visible,
+.password-toggle:focus-visible,
+.product-card__wishlist:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(86, 124, 141, 0.4);
+}
+
+/* Applied by main.js on submit — spinner + disabled, stops double-submits. */
+.btn.is-loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.btn.is-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.1em;
+  height: 1.1em;
+  margin: -0.55em 0 0 -0.55em;
+  border: 2px solid rgba(47, 65, 86, 0.25);
+  border-top-color: var(--color-navy);
+  border-radius: 50%;
+  animation: btn-spin 0.6s linear infinite;
+}
+
+.btn-primary.is-loading::after {
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: var(--color-white);
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}

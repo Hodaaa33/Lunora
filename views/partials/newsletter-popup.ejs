@@ -1,0 +1,16 @@
+<div class="modal-overlay" id="newsletter-popup-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newsletter-popup-heading">
+    <button type="button" class="modal__close" id="newsletter-popup-close" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+    </button>
+    <p class="eyebrow">Stay Connected</p>
+    <h3 id="newsletter-popup-heading">Join the Lunora List</h3>
+    <p style="color: var(--color-text-muted);">Early access to new releases and considered notes on design. No spam, unsubscribe anytime.</p>
+    <form id="popup-newsletter-form" style="display:flex; gap: var(--space-xs); margin-top: var(--space-md);">
+      <label for="popup-newsletter-email" class="visually-hidden">Email address</label>
+      <input type="email" id="popup-newsletter-email" name="email" placeholder="you@example.com" required style="flex:1;">
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+    <p id="popup-newsletter-message" class="form-help" role="status" style="min-height: 1.2em;"></p>
+  </div>
+</div>
